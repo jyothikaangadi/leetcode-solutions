@@ -1,28 +1,20 @@
-#include <stdio.h>
+#include <stdlib.h>
 
-void twoSum(int nums[], int size, int target)
-{
-    for (int i = 0; i < size; i++)
-    {
-        for (int j = i + 1; j < size; j++)
-        {
-            if (nums[i] + nums[j] == target)
-            {
-                printf("[%d, %d]\n", i, j);
-                return;
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
+    int* result = (int*)malloc(2 * sizeof(int));
+    *returnSize = 0;
+    if (result == NULL) return NULL;
+
+    for (int i = 0; i < numsSize; ++i) {
+        for (int j = i + 1; j < numsSize; ++j) {
+            if (nums[i] + nums[j] == target) {
+                result[0] = i;
+                result[1] = j;
+                *returnSize = 2;
+                return result;
             }
         }
     }
-
-    printf("No solution\n");
-}
-
-int main()
-{
-   int nums[] = {2, 7, 11, 15};
-int size = 4;
-int target = 9;
-    twoSum(nums, size, target);
-
-    return 0;
+    free(result);
+    return NULL;
 }
